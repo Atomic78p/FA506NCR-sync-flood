@@ -24,7 +24,7 @@ The machine resets during boot, warm reboot, and shutdown. The next boot reports
 x86/amd: Previous system reset reason [0x08000800]: an uncorrected error caused a data fabric sync flood event
 ```
 
-The retained kernel logs contain 95 of these markers across 98 boot segments. Windows falls into Automatic Repair. Ubuntu often needs two to five attempts before it reaches the desktop.
+The retained kernel logs contain 95 flood markers among 107 recorded resets, across 98 boot segments. Windows falls into Automatic Repair. Ubuntu often needs two to five attempts before it reaches the desktop.
 
 ## Evidence
 
@@ -45,7 +45,7 @@ The errors also appear one second before a warm-reboot flood.
 
 ## What has been tried
 
-- Clean install of the official Ubuntu NVIDIA 535.309.01 package set, 16 packages held, zero 580 packages remaining.
+- Installation of the official Ubuntu NVIDIA 535.309.01 package set, 16 packages held, zero 580 packages remaining.
 - NVIDIA 580.178.04 rollback archive verified and tested. The flood continued.
 - Kernel 7.0.0-43-generic retained. Kernel 44 tested and removed. The flood continued on both.
 - `pcie_aspm.policy=performance pcie_ports=native` in the kernel cmdline. The S5 halt and poweroff transitions became clean (`0x00300800`), but boot and warm reboot still flood.
@@ -54,7 +54,7 @@ The errors also appear one second before a warm-reboot flood.
 - BIOS 306 and SSD firmware V8MA000 confirmed current.
 - Windows Automatic Repair loop reproduced after a failed boot.
 
-The full case record, scripts, and logs are here:
+The case record, scripts, and evidence summary are here:
 
 `https://github.com/Atomic78p/FA506NCR-sync-flood`
 

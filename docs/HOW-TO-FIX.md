@@ -406,7 +406,7 @@ Treat this as a hardware case when:
 - Windows fails in normal mode but works in Safe Mode with the GPU disabled.
 - The laptop has no iGPU, so the failing link is the only display path.
 
-In this case all of the first four conditions were met or strongly indicated, and the laptop has no iGPU.
+In this case the idle AER errors met the first condition. The EC reset, Safe Mode, and driver-blacklist tests were still pending when this report was written. The laptop has no iGPU, so the service decision rests on the idle link errors plus the failed Windows boot.
 
 When you contact ASUS:
 

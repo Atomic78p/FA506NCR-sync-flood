@@ -6,7 +6,7 @@ All times are Asia/Bangkok (UTC+07). The RTC on this laptop was wrong for part o
 
 | Time | Event | Result |
 |---|---|---|
-| Retained logs begin 2026-12-06 | Kernel logs record the first retained sync floods. | 95 `0x08000800` markers accumulated by 2026-12-11. |
+| Retained logs begin 2026-11-17 | The first retained sync flood appears at 2026-11-17 22:48. | 95 `0x08000800` markers accumulated by 2026-12-11. |
 | 2026-12-10, evening | NVIDIA 580.196.07 boot attempt. | Failed boot; the next boot reported `0x08000800`. |
 | 2026-12-10, evening | Restore the verified 580.178.04 set. | Rollback verified; boot loop continued. |
 | 2026-12-10 22:38:17 | Install the 16 official NVIDIA 535.309.01 packages. | DKMS built for `7.0.0-43-generic`; packages held. |

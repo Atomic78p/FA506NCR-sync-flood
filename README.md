@@ -1,12 +1,12 @@
 # ASUS TUF FA506NCR resets with AMD data-fabric sync flood (0x08000800)
 
-An ASUS TUF Gaming A15 FA506NCR (Ryzen 7 7435HS, GeForce RTX 3050 Mobile, BIOS 306) resets instead of completing boot, warm reboot, or shutdown. The AMD reset reason is `0x08000800`: "an uncorrected error caused a data fabric sync flood event." The retained kernel logs record 95 of these floods across 98 boot segments.
+An ASUS TUF Gaming A15 FA506NCR (Ryzen 7 7435HS, GeForce RTX 3050 Mobile, BIOS 306) resets instead of completing boot, warm reboot, or shutdown. The AMD reset reason is `0x08000800`: "an uncorrected error caused a data fabric sync flood event." The retained kernel logs contain 95 flood markers among 107 recorded resets, across 98 boot segments.
 
 Disabling PCIe ASPM fixed the S5 halt and poweroff path. Boot and warm reboot still flood. Kernel logs show correctable AER errors from the NVIDIA GPU (`01:00.0`) through root port (`00:01.1`), including 22 seconds after a successful boot while the GPU sits idle. The laptop has no integrated GPU. The Ryzen 7 7435HS has no Radeon graphics, so the RTX 3050 is the only display controller.
 
 NTFS is clean, so the Windows Automatic Repair loop is not caused by a dirty filesystem. The evidence points to a hardware fault in the GPU PCIe link or root port, not a Linux configuration problem.
 
-This repository is the full case record: the scripts that ran, the evidence they produced, the fix procedure, and the checks that separate a real fix from a cold-boot coincidence.
+This repository is the public case record: the scripts that ran, the evidence summary, the fix procedure, and the checks that separate a real fix from a cold-boot coincidence. Raw logs stay private.
 
 ## Status
 

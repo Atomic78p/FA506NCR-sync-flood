@@ -115,8 +115,19 @@ A cold power cycle can clear the marker. One clean result after a cold boot is w
 ```bash
 latest=$(ls -1dt "$HOME/FA506NCR-diagnostics"/backups-*/ | head -n 1)
 sudo cp "${latest}grub.default.bak" /etc/default/grub
-sudo rm -f /etc/modprobe.d/70-rtw89-power.conf
-sudo rm -f /etc/NetworkManager/conf.d/zz-disable-wifi-powersave.conf
+
+if [[ -f "${latest}70-rtw89-power.conf.bak" ]]; then
+  sudo cp "${latest}70-rtw89-power.conf.bak" /etc/modprobe.d/70-rtw89-power.conf
+else
+  sudo rm -f /etc/modprobe.d/70-rtw89-power.conf
+fi
+
+if [[ -f "${latest}zz-disable-wifi-powersave.conf.bak" ]]; then
+  sudo cp "${latest}zz-disable-wifi-powersave.conf.bak" /etc/NetworkManager/conf.d/zz-disable-wifi-powersave.conf
+else
+  sudo rm -f /etc/NetworkManager/conf.d/zz-disable-wifi-powersave.conf
+fi
+
 sudo update-grub
 sudo update-initramfs -u -k "$(uname -r)"
 sudo reboot
