@@ -2,7 +2,7 @@
 
 The operating system is not crashing. The reset comes from the AMD data fabric, below the OS. The errors on the path to that reset come from the NVIDIA GPU link.
 
-This document explains what the reset code means, what the PCIe errors mean, what happens during a failed boot or reboot, and which explanations the evidence rules out.
+This document explains what the reset code means, what the PCIe errors mean, what happens during a failed boot or reboot, and which explanations the evidence rules out. The same explanation in pictures is in [DIAGRAMS.md](DIAGRAMS.md).
 
 ## The short answer
 
@@ -229,6 +229,7 @@ The machine has no integrated GPU. The failing link is also the only display pat
 ## Related documents
 
 - [EVIDENCE.md](EVIDENCE.md): the raw counts and log excerpts.
+- [DIAGRAMS.md](DIAGRAMS.md): the same mechanism as three explanatory images.
 - [HOW-TO-CHECK.md](HOW-TO-CHECK.md): the commands that produced the evidence.
 - [HOW-TO-FIX.md](HOW-TO-FIX.md): the ordered repair procedure.
 - [PROOF.md](PROOF.md): the proof images and their sources.

@@ -9,6 +9,8 @@ Two limits:
 - A rendered terminal card is evidence of what the machine printed. It is not a photograph of the screen. If a support agent requires an unedited screenshot, run the same command and photograph the screen.
 - The Windows Automatic Repair screen cannot be captured from Ubuntu. That one needs a phone photo.
 
+For explanatory diagrams rather than captured output, see [DIAGRAMS.md](DIAGRAMS.md). Those images explain the mechanism; the cards on this page prove the values.
+
 ## 01 - Reset reason markers
 
 ![Reset reason markers](proof/01-reset-reasons.png)

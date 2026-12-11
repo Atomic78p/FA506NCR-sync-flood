@@ -8,6 +8,12 @@ NTFS is clean, so the Windows Automatic Repair loop is not caused by a dirty fil
 
 This repository is the public case record: the scripts that ran, the evidence summary, the fix procedure, and the checks that separate a real fix from a cold-boot coincidence. Raw logs stay private.
 
+## The short version in one picture
+
+[![Four steps from a weak PCIe link to a platform reset](docs/diagrams/00-simple-story.png)](docs/DIAGRAMS.md)
+
+The link is weak, the hardware retries what it can, one error escapes correction, and the AMD data fabric resets the laptop. **A driver update, Windows reinstall, or filesystem repair cannot fix this.** The full explanation is in [docs/WHY.md](docs/WHY.md), and all three diagrams are in [docs/DIAGRAMS.md](docs/DIAGRAMS.md).
+
 ## Status
 
 | Path | State as of 2026-12-11 |
@@ -54,6 +60,8 @@ Do not switch to 580, 595, the `-open` variant, a PPA, or a runfile to chase thi
 | `docs/TIMELINE.md` | Chronological record of the repair. |
 | `docs/EVIDENCE.md` | Reset counts, AER excerpts, ASPM tables, NTFS and UEFI state. |
 | `docs/WHY.md` | The failure mechanism: what `0x08000800`, `BadTLP`, and `RxErr` mean, and what happens at each boot stage. |
+| `docs/DIAGRAMS.md` | Three explanatory images: the simple story, the fault chain, and halt versus warm reboot. |
+| `docs/diagrams/*.png` | The explanatory diagrams, rendered from the documented evidence. |
 | `docs/PROOF.md` | The six proof images, the exact command behind each one, and what it does and does not show. |
 | `docs/proof/*.png` | Terminal cards rendered from the real command output, with identifiers redacted. |
 | `docs/ASUS-SERVICE.md` | A ready-to-send service request with the evidence summary. |
@@ -206,7 +214,7 @@ The warm reboot at 16:06 still flooded. The 16:20 transition also flooded. ASPM 
 
 ## Proof images
 
-Every image below is rendered from command output captured on this machine. They are not mockups or AI-generated illustrations. Hostnames, disk identifiers, partition GUIDs, and MAC addresses are redacted. The exact command and interpretation for each image are in [docs/PROOF.md](docs/PROOF.md).
+Every image below is rendered from command output captured on this machine. They are not mockups or AI-generated illustrations. Hostnames, disk identifiers, partition GUIDs, and MAC addresses are redacted. The exact command and interpretation for each image are in [docs/PROOF.md](docs/PROOF.md). The explanatory diagrams at the top of this page are a separate set and are labeled as diagrams, not captured output.
 
 | Reset reasons | AER at idle |
 |---|---|
