@@ -1,0 +1,15 @@
+# Local diagnostic output
+*.log
+backups-*/
+fa506ncr-diagnostics-*.txt
+pre-fix-snapshot-*.txt
+check-syncflood-fix.first-boot-id
+
+# Package stages and rollback archives stay local
+*-stage/
+nvidia-rollback-*/
+*.deb
+
+# Editor and OS noise
+.DS_Store
+*.swp
