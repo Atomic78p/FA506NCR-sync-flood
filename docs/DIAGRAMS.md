@@ -1,6 +1,6 @@
 # Diagrams
 
-These eight images explain the case in pictures. They are drawn from the same evidence as the rest of the repository, but they are explanatory diagrams, not terminal output. For the captured command output, see [PROOF.md](PROOF.md).
+These nine images explain the case in pictures. They are drawn from the same evidence as the rest of the repository, but they are explanatory diagrams, not terminal output. For the captured command output, see [PROOF.md](PROOF.md).
 
 ## 1. The simple story
 
@@ -31,7 +31,15 @@ Both transitions ran on the same driver and the same cmdline. A shut down quiets
 
 The difference is the transition, not the operating system. It is also why the ASPM change fixed the shut down path but not boot or restart.
 
-## 4. The evidence at a glance
+## 4. What happens at each stage
+
+![Five stages: cold boot, warm reboot, idle, shut down, and Windows boot](diagrams/14-stage-map.png)
+
+The five transitions in one view. Cold boot trains the link from scratch, warm reboot resets the chip under a live link, idle keeps retraining in the background, shut down quiets the link first, and Windows boot loads a different driver over the same path.
+
+Shut down is the only transition verified clean. The others still exercise the marginal link.
+
+## 5. The evidence at a glance
 
 ![Six evidence cards and a proves-versus-cannot-prove split](diagrams/09-evidence-summary.png)
 
@@ -39,7 +47,7 @@ A one-screen summary of [EVIDENCE.md](EVIDENCE.md). Six numbers carry the case: 
 
 The bottom split is the honest boundary: the logs prove the fault is on the GPU PCIe link, and they cannot say which physical part is marginal.
 
-## 5. How to check it yourself
+## 6. How to check it yourself
 
 ![Five check steps from collection to transition verdict](diagrams/10-check-flow.png)
 
@@ -47,7 +55,7 @@ The short version of [HOW-TO-CHECK.md](HOW-TO-CHECK.md). Collect the logs, read 
 
 Every command in the guide is read-only. The image is a map, not a replacement for the commands and result tables.
 
-## 6. The remaining tests, in order
+## 7. The remaining tests, in order
 
 ![Six steps from backup to ASUS service](diagrams/11-fix-path.png)
 
@@ -55,7 +63,7 @@ The short version of [HOW-TO-FIX.md](HOW-TO-FIX.md) from Phase 7 onward. Back up
 
 Phases 0 to 6 in the guide cover the driver, ASPM, and halt work, and the image assumes that work is done.
 
-## 7. Timeline
+## 8. Timeline
 
 ![Six checkpoints from 2026-12-11](diagrams/12-timeline.png)
 
@@ -63,7 +71,7 @@ The repair day in six checkpoints. The fix was applied at 05:53, the halt at 15:
 
 The table in [TIMELINE.md](TIMELINE.md) has the exact times, boot IDs, and commands behind each point.
 
-## 8. Shut down test before restart
+## 9. Shut down test before restart
 
 ![Halt gate followed by poweroff gate](diagrams/13-shutdown-test.png)
 

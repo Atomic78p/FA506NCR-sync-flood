@@ -4,6 +4,10 @@ The operating system is not crashing. The reset comes from the AMD data fabric, 
 
 This document explains what the reset code means, what the PCIe errors mean, what happens during a failed boot or reboot, and which explanations the evidence rules out. The same explanation in pictures is in [DIAGRAMS.md](DIAGRAMS.md).
 
+![Four steps from a weak PCIe link to a platform reset](diagrams/00-simple-story.png)
+
+The short version: the link is marginal, the hardware retries what it can, one error escapes correction, and the AMD data fabric resets the laptop. The sections below explain each step.
+
 ## The short answer
 
 The PCIe link between the RTX 3050 at `0000:01:00.0` and its root port at `0000:00:01.1` is running at the edge of its electrical margin. It produces correctable data-link and physical-layer errors during normal operation. The hardware retries those packets, so the machine keeps running and the kernel logs the errors.
@@ -96,6 +100,10 @@ The logs name the source of each AER message:
 
 The AER source list contains only the GPU and its root port. The fault domain is that link, not the whole fabric.
 
+![Only the GPU link reports errors; SSD, Wi-Fi, and Ethernet are clean](diagrams/07-fault-chain.png)
+
+The GPU is the only device with a display path, and it is the only device reporting errors. That combination is why the fault follows the GPU link into both operating systems.
+
 The link negotiates 2.5 GT/s x8 at idle and supports 16 GT/s x8. Bandwidth is not the constraint. The errors are consistent with a signal-integrity problem. They appear at P8, around 4.4 W, and 45 C, so heat and workload are not the trigger.
 
 ## The fault chain
@@ -109,6 +117,10 @@ The link negotiates 2.5 GT/s x8 at idle and supports 16 GT/s x8. Bandwidth is no
 7. Firmware starts again and retrains the link. If training succeeds long enough, the OS boots. If not, the machine resets again.
 
 That loop explains the two to five boot attempts. It also explains why a machine that has been up for hours can still flood on the next reboot. The failures cluster around transitions.
+
+![Five stages: cold boot, warm reboot, idle, shut down, and Windows boot](diagrams/14-stage-map.png)
+
+Each stage puts the link through a different transition. Shut down is the only one verified clean. The sections below take them one at a time.
 
 ## What happens during a failed boot
 
@@ -135,6 +147,8 @@ The 16:06 reboot is the clearest recorded sequence:
 The burst happened after the reboot request and before shutdown completed. The GPU was not under load. Windows never booted, and `BootNext` was consumed by the flood.
 
 That is also why `systemctl halt` can be clean while `systemctl reboot` floods. A halt quiesces the link and powers down. A warm reboot resets the fabric while the GPU is still alive on the link.
+
+![A clean shut down compared with a crashing restart](diagrams/08-halt-vs-reboot.png)
 
 ## What happens during an idle session
 
