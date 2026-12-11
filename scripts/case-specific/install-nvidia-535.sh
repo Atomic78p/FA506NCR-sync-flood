@@ -12,7 +12,8 @@ set -Eeuo pipefail
 ROOT=${ROOT:-"$HOME/FA506NCR-diagnostics"}
 STAGE="$ROOT/nvidia-535.309.01-0ubuntu0.24.04.1-stage"
 ROLLBACK="$ROOT/nvidia-rollback-580.178.04"
-VERIFY="$ROOT/verify-nvidia-535.sh"
+VERIFY="$(dirname "$0")/verify-nvidia-535.sh"
+[[ -x "$VERIFY" ]] || VERIFY="$ROOT/verify-nvidia-535.sh"
 BUILD_LOG="$ROOT/nvidia-535.309.01-ubuntu-isolated-build.log"
 KERNEL=${KERNEL:-$(uname -r)}
 EXPECTED_PACKAGE=535.309.01-0ubuntu0.24.04.1
@@ -466,8 +467,7 @@ remove_surviving_580
 apt-mark hold "${EXPECTED_PACKAGE_NAMES[@]}" >/dev/null
 
 log 'Running the pre-restart verification gate'
-cd "$ROOT"
-./verify-nvidia-535.sh pre-reboot
+"$VERIFY" pre-reboot
 
 TRANSACTION_SUCCEEDED=1
 log 'PASS: NVIDIA 535.309.01 is installed, signed, held, and boot-safe while the proprietary blacklist remains active'
