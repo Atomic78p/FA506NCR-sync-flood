@@ -155,6 +155,29 @@ The Windows boot files were present throughout. The repeated resets are the like
 
 The only display controller is the NVIDIA GPU. `lspci` shows no AMD VGA or display device. DRM shows `simpledrm` as card0 and NVIDIA as card1. There is no iGPU-only boot path.
 
+## Driver inventory at the end
+
+| Item | Value |
+|---|---|
+| Installed driver | `535.309.01-0ubuntu0.24.04.1`, official Ubuntu package |
+| Installed packages | 16, all held |
+| NVIDIA 580 packages | 0 installed |
+| DKMS | `nvidia/535.309.01, 7.0.0-43-generic, x86_64: installed` |
+| `nvidia-smi` | `535.309.01` |
+| PPA, `-open`, GSP, runfile | Not used |
+
+Check it with:
+
+```bash
+dpkg-query -W -f='${Package} ${Version}\n' 'libnvidia-*-535' 'nvidia-*-535' 'xserver-xorg-video-nvidia-535' 2>/dev/null
+dpkg-query -W -f='${db:Status-Status} ${Package}\n' 'nvidia-*-580' 2>/dev/null | grep '^installed ' || echo 'no 580 packages installed'
+apt-mark showhold | grep -E 'nvidia|linux-image|linux-headers'
+dkms status | grep -i nvidia
+nvidia-smi --query-gpu=driver_version --format=csv,noheader
+```
+
+The 580.178.04 set was installed earlier, then removed. It remains only as a verified rollback archive. It is not the final driver.
+
 ## Ruled out
 
 | Hypothesis | Evidence |

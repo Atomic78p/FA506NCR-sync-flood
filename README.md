@@ -20,6 +20,25 @@ This repository is the full case record: the scripts that ran, the evidence they
 
 Read [docs/HOW-TO-FIX.md](docs/HOW-TO-FIX.md) for the full ordered procedure and [docs/HOW-TO-CHECK.md](docs/HOW-TO-CHECK.md) for the evidence commands.
 
+## Driver used
+
+The final configuration uses one NVIDIA driver: the official Ubuntu package `535.309.01-0ubuntu0.24.04.1`. All 16 packages are installed and held. No other NVIDIA driver is installed or active.
+
+| Check | Final state |
+|---|---|
+| Installed driver | `535.309.01-0ubuntu0.24.04.1` |
+| Package count | 16 installed, all held |
+| NVIDIA 580 packages | 0 installed |
+| DKMS | `nvidia/535.309.01, 7.0.0-43-generic, x86_64: installed` |
+| `nvidia-smi` | Reports `535.309.01` |
+| PPA or `-open` variant | Not used |
+| GSP firmware | Not used (`EnableGpuFirmware=0`) |
+| Runfile installer | Not used |
+
+The 580 driver was installed earlier in the investigation, before the final 535 transaction. It also flooded. The final configuration does not contain it. The verified `580.178.04` archive is stored only as a rollback and is not active.
+
+Do not switch to 580, 595, the `-open` variant, a PPA, or a runfile to chase this flood. The flood continued with every driver tested. The driver version is not the root cause.
+
 ## What is in this repository
 
 | Path | Purpose |
@@ -79,7 +98,8 @@ If step 5 reports `RESULT: CONFIG OK (shutdown verdict pending)`, the configurat
 | SSD | Micron NVMe, firmware V8MA000 |
 | OS | Ubuntu 24.04.5 LTS |
 | Kernel | 7.0.0-43-generic |
-| NVIDIA driver | 535.309.01, official Ubuntu package |
+| NVIDIA driver | `535.309.01-0ubuntu0.24.04.1`, official Ubuntu package, 16 packages held |
+| Other NVIDIA drivers | None installed. The `580.178.04` rollback archive is stored but not installed. |
 | Windows | Windows Boot Manager `Boot0002`, NTFS volume clean |
 | Boot order | Ubuntu `Boot0001`, Windows `Boot0002` |
 

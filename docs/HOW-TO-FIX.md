@@ -94,7 +94,9 @@ ls -1 /boot/vmlinuz-*
 
 Kernel 7.0.0-43-generic was the working kernel. Kernel 44 was installed during the investigation and later purged. The flood occurred on both, so the kernel version is not the root cause.
 
-## Phase 3: install the known-good NVIDIA driver
+## Phase 3: use NVIDIA 535.309.01 and no other driver
+
+> **Use NVIDIA 535.309.01 only.** The final configuration has 16 packages of `535.309.01-0ubuntu0.24.04.1`, all held. No other NVIDIA driver is installed or active. Do not switch to 580, 595, the `-open` variant, a PPA, GSP firmware, or a runfile installer to chase the flood.
 
 The machine entered a boot loop with NVIDIA 580.196.07. The verified rollback was 580.178.04. Both produced `BadTLP` errors. The driver replacement reduced the driver-level failures but did not stop the flood.
 

@@ -134,6 +134,8 @@ For this case the expected state was:
 - DKMS entry `nvidia/535.309.01, 7.0.0-43-generic, x86_64: installed`.
 - `nvidia-smi` reports `535.309.01`.
 
+No other NVIDIA driver should be installed. If `dpkg-query -W -f='${Package} ${Version}\n' 'nvidia-*-580' 'nvidia-*-595' 2>/dev/null` shows installed 580 or 595 packages, the machine is not in the tested configuration.
+
 The flood continued with every driver tested. The driver version is not the root cause.
 
 ## 7. Check the Windows filesystem without mounting it
