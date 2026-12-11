@@ -133,7 +133,8 @@ Why this exact build:
 Check the installed state:
 
 ```bash
-dpkg-query -W -f='${Package} ${Version}\n' 'libnvidia-*-535' 'nvidia-*-535' 'nvidia-firmware-535-*' 'xserver-xorg-video-nvidia-535' 2>/dev/null
+dpkg-query -W -f='${db:Status-Status} ${Package} ${Version}\n' 'libnvidia-*-535' 'nvidia-*-535' 'nvidia-firmware-535-*' 'xserver-xorg-video-nvidia-535' 2>/dev/null |
+  awk '$1 == "installed" { print $2, $3 }' | sort
 apt-mark showhold | grep -E 'nvidia|linux-image|linux-headers'
 dkms status | grep -i nvidia
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
