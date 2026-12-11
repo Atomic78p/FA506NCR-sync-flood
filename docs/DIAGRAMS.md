@@ -13,7 +13,7 @@ Start here. Four steps explain the whole case:
 3. Sometimes a packet cannot be repaired.
 4. The AMD data fabric resets the whole laptop to protect data integrity. The reset code is `0x08000800`.
 
-The bottom strip connects the mechanism to what a user sees: two to five boot attempts, Windows Automatic Repair, and logs that often end before the reset.
+The bottom strip connects the mechanism to what a user sees: two to five boot attempts, Windows Automatic Repair, and logs that often end before the reset. A compact banner version of this story appears at the top of the README.
 
 ## 2. Where the problem is
 

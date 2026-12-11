@@ -1,18 +1,19 @@
-# ASUS TUF FA506NCR resets with AMD data-fabric sync flood (0x08000800)
+# ASUS TUF FA506NCR sync flood (0x08000800)
 
-An ASUS TUF Gaming A15 FA506NCR (Ryzen 7 7435HS, GeForce RTX 3050 Mobile, BIOS 306) resets instead of completing boot, warm reboot, or shutdown. The AMD reset reason is `0x08000800`: "an uncorrected error caused a data fabric sync flood event." The retained kernel logs contain 95 flood markers among 107 recorded resets, across 104 boot segments.
+An ASUS TUF Gaming A15 FA506NCR (Ryzen 7 7435HS, RTX 3050 Mobile, BIOS 306) resets instead of completing boot, warm reboot, or shutdown. The AMD reset reason is `0x08000800`: an uncorrected error caused a data fabric sync flood. Retained logs contain 95 flood markers among 107 recorded resets.
 
-Disabling PCIe ASPM fixed the S5 halt and poweroff path. Boot and warm reboot still flood. Kernel logs show correctable AER errors from the NVIDIA GPU (`01:00.0`) through root port (`00:01.1`), including 22 seconds after a successful boot while the GPU sits idle. The laptop has no integrated GPU. The Ryzen 7 7435HS has no Radeon graphics, so the RTX 3050 is the only display controller.
+**The evidence places the fault on the PCIe link between the RTX 3050 (`01:00.0`) and its root port (`00:01.1`). A driver update, Windows reinstall, or filesystem repair cannot fix it.** The laptop has no integrated GPU, so the same link is the only display path. This repository holds the scripts that ran, the evidence summary, the fix procedure, and the checks that separate a real fix from a cold-boot coincidence. Raw logs stay private.
 
-NTFS is clean, so the Windows Automatic Repair loop is not caused by a dirty filesystem. The evidence points to a hardware fault in the GPU PCIe link or root port, not a Linux configuration problem.
+[Story](docs/WHY.md) · [Evidence](docs/EVIDENCE.md) · [Checks](docs/HOW-TO-CHECK.md) · [Fix](docs/HOW-TO-FIX.md) · [Proof](docs/PROOF.md) · [ASUS request](docs/ASUS-SERVICE.md)
 
-This repository is the public case record: the scripts that ran, the evidence summary, the fix procedure, and the checks that separate a real fix from a cold-boot coincidence. Raw logs stay private.
+![Status](https://img.shields.io/badge/status-hardware%20fault-red?style=flat-square)
+![Kernel](https://img.shields.io/badge/kernel-7.0.0--43--generic-blue?style=flat-square)
+![Driver](https://img.shields.io/badge/NVIDIA-535.309.01-76b900?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-## The short version in one picture
+[![One weak link resets the whole laptop](docs/diagrams/15-readme-hero.png)](docs/DIAGRAMS.md)
 
-[![Four steps from a weak PCIe link to a platform reset](docs/diagrams/00-simple-story.png)](docs/DIAGRAMS.md)
-
-The link is weak, the hardware retries what it can, one error escapes correction, and the AMD data fabric resets the laptop. **A driver update, Windows reinstall, or filesystem repair cannot fix this.** The full explanation is in [docs/WHY.md](docs/WHY.md), and all nine diagrams are in [docs/DIAGRAMS.md](docs/DIAGRAMS.md).
+New here? Start with the [story in pictures](docs/DIAGRAMS.md), then the [full explanation](docs/WHY.md). The [evidence](docs/EVIDENCE.md) has the raw counts, and the [fix guide](docs/HOW-TO-FIX.md) has the ordered procedure.
 
 ## Status
 
