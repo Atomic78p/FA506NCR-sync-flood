@@ -1,6 +1,6 @@
 # ASUS TUF FA506NCR resets with AMD data-fabric sync flood (0x08000800)
 
-An ASUS TUF Gaming A15 FA506NCR (Ryzen 7 7435HS, GeForce RTX 3050 Mobile, BIOS 306) resets instead of completing boot, warm reboot, or shutdown. The AMD reset reason is `0x08000800`: "an uncorrected error caused a data fabric sync flood event." The retained kernel logs contain 95 flood markers among 107 recorded resets, across 98 boot segments.
+An ASUS TUF Gaming A15 FA506NCR (Ryzen 7 7435HS, GeForce RTX 3050 Mobile, BIOS 306) resets instead of completing boot, warm reboot, or shutdown. The AMD reset reason is `0x08000800`: "an uncorrected error caused a data fabric sync flood event." The retained kernel logs contain 95 flood markers among 107 recorded resets, across 104 boot segments.
 
 Disabling PCIe ASPM fixed the S5 halt and poweroff path. Boot and warm reboot still flood. Kernel logs show correctable AER errors from the NVIDIA GPU (`01:00.0`) through root port (`00:01.1`), including 22 seconds after a successful boot while the GPU sits idle. The laptop has no integrated GPU. The Ryzen 7 7435HS has no Radeon graphics, so the RTX 3050 is the only display controller.
 
@@ -53,6 +53,8 @@ Do not switch to 580, 595, the `-open` variant, a PPA, or a runfile to chase thi
 | `docs/POST-REBOOT-CHECK.md` | The halt-first and poweroff test sequence. |
 | `docs/TIMELINE.md` | Chronological record of the repair. |
 | `docs/EVIDENCE.md` | Reset counts, AER excerpts, ASPM tables, NTFS and UEFI state. |
+| `docs/PROOF.md` | The six proof images, the exact command behind each one, and what it does and does not show. |
+| `docs/proof/*.png` | Terminal cards rendered from the real command output, with identifiers redacted. |
 | `docs/ASUS-SERVICE.md` | A ready-to-send service request with the evidence summary. |
 
 ## Read this before running anything
@@ -183,6 +185,27 @@ The warm reboot at 16:06 still flooded. The 16:20 transition also flooded. ASPM 
 - `bootmgfw.efi` and the BCD exist on the EFI partition.
 - Windows Boot Manager is present as `Boot0002`, and Ubuntu remains `Boot0001`.
 - Windows reaches Automatic Repair after a failed boot. This is consistent with the GPU link failing during Windows boot.
+
+## Proof images
+
+Every image below is rendered from command output captured on this machine. They are not mockups or AI-generated illustrations. Hostnames, disk identifiers, partition GUIDs, and MAC addresses are redacted. The exact command and interpretation for each image are in [docs/PROOF.md](docs/PROOF.md).
+
+| Reset reasons | AER at idle |
+|---|---|
+| ![Reset reason markers](docs/proof/01-reset-reasons.png) | ![NVIDIA GPU AER errors while idle](docs/proof/02-aer-idle.png) |
+| **95 sync floods among 107 recorded resets** across 104 boot segments. | **`BadTLP` on the GPU link 22 seconds after boot**, at P8 and 4.4 W. |
+
+| ASPM state | NVIDIA 535 only |
+|---|---|
+| ![ASPM disabled on all six links](docs/proof/03-aspm-links.png) | ![NVIDIA 535 package inventory](docs/proof/04-driver-535.png) |
+| **ASPM disabled on the GPU, Wi-Fi, NVMe, and their root ports.** | **16 installed and held 535 packages, zero 580 packages.** |
+
+| UEFI and NTFS | Clean halt verifier |
+|---|---|
+| ![UEFI boot order and NTFS state](docs/proof/05-uefi-ntfs.png) | ![Clean halt verifier result](docs/proof/06-verifier-pass.png) |
+| **Ubuntu `Boot0001`, Windows `Boot0002`, NTFS flags `0x0000`.** | **Clean halt: `PASS=18 FAIL=0 WARN=2`.** |
+
+A rendered terminal card shows what the machine printed. It is not a photograph of the screen. If a support agent requires an unedited screenshot, run the same command and photograph the screen. The Windows Automatic Repair screen needs a phone photo because it cannot be captured from Ubuntu.
 
 ## What was tried
 

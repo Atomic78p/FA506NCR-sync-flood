@@ -24,7 +24,7 @@ The machine resets during boot, warm reboot, and shutdown. The next boot reports
 x86/amd: Previous system reset reason [0x08000800]: an uncorrected error caused a data fabric sync flood event
 ```
 
-The retained kernel logs contain 95 flood markers among 107 recorded resets, across 98 boot segments. Windows falls into Automatic Repair. Ubuntu often needs two to five attempts before it reaches the desktop.
+The retained kernel logs contain 95 flood markers among 107 recorded resets, across 104 boot segments. Windows falls into Automatic Repair. Ubuntu often needs two to five attempts before it reaches the desktop.
 
 ## Evidence
 
@@ -58,6 +58,10 @@ The case record, scripts, and evidence summary are here:
 
 `https://github.com/Atomic78p/FA506NCR-sync-flood`
 
+Visual proof, rendered from the command output on the machine:
+
+`https://github.com/Atomic78p/FA506NCR-sync-flood/blob/main/docs/PROOF.md`
+
 ## Request
 
 1. Is this a known issue on the FA506NCR or BIOS 306?
@@ -72,6 +76,7 @@ The machine has no integrated GPU, so the failing link is also the only display 
 ## Notes for the ticket
 
 - Attach the `collect-diagnostics.sh` report and the two most recent `check-syncflood-fix.sh` logs.
+- Attach the six images from `docs/proof/` if the form accepts images.
 - Attach a photo of the Windows Automatic Repair screen.
 - Include the exact BIOS version and the SSD firmware version.
 - Do not attach your serial number to a public GitHub issue. Put it only in the private ASUS ticket.
