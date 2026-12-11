@@ -2,6 +2,8 @@
 
 This guide collects the evidence that separates a sync flood from a normal reset, a driver crash, and a dirty Windows filesystem. Run the commands as root where noted. Every command here is read-only.
 
+The meaning of each result, and the failure mechanism behind it, is in [WHY.md](WHY.md). Read it when a value needs interpretation.
+
 The one-shot collector does most of this work:
 
 ```bash

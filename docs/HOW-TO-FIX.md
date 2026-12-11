@@ -2,6 +2,8 @@
 
 This is the exact sequence used on the ASUS TUF FA506NCR, in the order it was run. It includes what worked, what did not, and where the software path ends and hardware service begins.
 
+Read [WHY.md](WHY.md) first if you want the mechanism behind the steps: what `0x08000800`, `BadTLP`, and `RxErr` mean, and why disabling ASPM fixes the halt path but not boot or reboot.
+
 Read the whole procedure before you start. The early phases are reversible. The later phases can leave the machine without a display or without a boot entry if you skip a step.
 
 ## Scope

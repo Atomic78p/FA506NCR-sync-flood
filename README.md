@@ -53,6 +53,7 @@ Do not switch to 580, 595, the `-open` variant, a PPA, or a runfile to chase thi
 | `docs/POST-REBOOT-CHECK.md` | The halt-first and poweroff test sequence. |
 | `docs/TIMELINE.md` | Chronological record of the repair. |
 | `docs/EVIDENCE.md` | Reset counts, AER excerpts, ASPM tables, NTFS and UEFI state. |
+| `docs/WHY.md` | The failure mechanism: what `0x08000800`, `BadTLP`, and `RxErr` mean, and what happens at each boot stage. |
 | `docs/PROOF.md` | The six proof images, the exact command behind each one, and what it does and does not show. |
 | `docs/proof/*.png` | Terminal cards rendered from the real command output, with identifiers redacted. |
 | `docs/ASUS-SERVICE.md` | A ready-to-send service request with the evidence summary. |
@@ -113,6 +114,17 @@ If step 5 reports `RESULT: CONFIG OK (shutdown verdict pending)`, the configurat
 - The problem does not correlate with load or temperature. It happens at idle.
 - The machine can run for hours once it boots. One session stayed up for 12 minutes and then flooded on reboot.
 
+## What happens during a reset
+
+1. The PCIe link between the RTX 3050 and its root port produces a correctable `BadTLP` or `RxErr`.
+2. The link retries the packet. The kernel logs the error and the machine keeps running.
+3. During boot, reboot, or a GPU power transition, the link produces an error that retry cannot fix.
+4. The data fabric receives an uncorrected error from the PCIe root complex.
+5. The fabric issues a sync flood and resets the platform.
+6. The reset reason register records `0x08000800`. No kernel panic, no log flush, no filesystem unmount.
+
+That is why a failed boot leaves no log, why Windows lands in Automatic Repair, and why the machine can look like it lost power. The full mechanism is in [docs/WHY.md](docs/WHY.md).
+
 ## Evidence
 
 ### Reset reasons
@@ -129,13 +141,15 @@ The floods started before any NVIDIA driver change. They continued with NVIDIA 5
 
 ### GPU AER errors before a flood
 
-A warm reboot at 16:06:46 produced a flood. Seconds before it, the GPU link reported correctable errors:
+A warm reboot at 16:06:46 produced a flood. The journal for that boot contains 9 `BadTLP` lines and 1 `RxErr` in the two seconds between the reboot request and shutdown:
 
 ```
+16:06:43 reboot requested
 16:06:44 nvidia 0000:01:00.0: [ 6] BadTLP
-16:06:44 nvidia 0000:01:00.0: PCIe Bus Error: severity=Correctable, type=Data Link Layer
 16:06:44 nvidia 0000:01:00.0: [ 0] RxErr (First)
+16:06:44 nvidia 0000:01:00.0: PCIe Bus Error: severity=Correctable, type=Data Link Layer
 16:06:44 pcieport 0000:00:01.1: AER: Correctable error message received from 0000:01:00.0
+16:06:46 systemd-shutdown starts, then the machine resets
 ```
 
 ### GPU AER errors at idle
@@ -149,6 +163,10 @@ The next boot reached the desktop and logged the same errors 22 seconds later, w
 ```
 
 `nvidia-smi` reported P8, 4.37 W, 44 C. The link negotiated 2.5 GT/s x8 at idle and supports 16 GT/s x8 through the root port.
+
+Across the retained logs, 22,300 AER messages name the GPU `01:00.0` and 33 name the root port `00:01.1`. No other device reports AER. All of them are correctable. The dominant types are 20,626 `BadTLP` and 1,677 `RxErr`, with 35 `Timeout` and 2 `Rollover`; 0 uncorrectable or fatal lines were retained. The fatal error is not in the log because the sync flood resets the machine before the kernel can write it to disk.
+
+The AER source list contains only the GPU and its root port. That locates the fault to that link.
 
 ### ASPM and native AER
 
@@ -225,7 +243,9 @@ Remaining tests: EC reset, Windows Safe Mode, a one-off NVIDIA blacklist boot, k
 
 ## Hypothesis
 
-The RTX 3050 PCIe link is marginal. It produces correctable data-link and physical-layer errors during normal operation and during power transitions. The AMD data fabric turns one of those errors into a sync flood and resets the machine. The error appears on the GPU link, not on NVMe or Wi-Fi.
+The RTX 3050 PCIe link is marginal. It produces correctable data-link and physical-layer errors during normal operation and during power transitions. The AMD data fabric turns one of those errors into a sync flood and resets the machine. NVMe, Wi-Fi, and Ethernet report no AER errors.
+
+[docs/WHY.md](docs/WHY.md) explains the evidence for this chain, what each error type means, and the tests that would falsify it.
 
 Possible causes:
 

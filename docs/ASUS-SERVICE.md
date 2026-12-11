@@ -41,7 +41,11 @@ pcieport 0000:00:01.1: AER: Correctable error message received from 0000:01:00.0
 
 `nvidia-smi` reports P8, about 4 W, and 44 C at the time of the errors. The link negotiated 2.5 GT/s x8 at idle and supports 16 GT/s x8.
 
-The errors also appear one second before a warm-reboot flood.
+The errors also appear two seconds before a warm-reboot flood.
+
+Those logged errors are correctable, and the link retries them. The error that triggered the sync flood was not corrected, and it is not in the log because the reset reaches the platform before the kernel can write it. The reset reason register is the record that an uncorrected error occurred. Across the retained logs, 22,333 AER messages name this GPU or its root port, and none name another device.
+
+This is why the ticket is about the link, not about a driver or a filesystem.
 
 ## What has been tried
 

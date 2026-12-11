@@ -18,7 +18,7 @@ The flood rate is not a rare event. It occurred on roughly nine out of ten power
 
 ## GPU AER before the 16:06 flood
 
-The warm reboot at 16:06:43 ended in `0x08000800`. One second before the reset:
+The warm reboot at 16:06:43 ended in `0x08000800`. In the two seconds before the reset, the journal recorded 9 `BadTLP` lines and 1 `RxErr`:
 
 ```
 16:06:44 nvidia 0000:01:00.0: [ 6] BadTLP
@@ -27,7 +27,9 @@ The warm reboot at 16:06:43 ended in `0x08000800`. One second before the reset:
 16:06:44 pcieport 0000:00:01.1: AER: Correctable error message received from 0000:01:00.0
 ```
 
-The error is correctable. The AMD data fabric still turned the event into a sync flood.
+Those errors are correctable, and the link layer retried them. The flood was triggered by a later error that the link could not correct. The reset reason register reports an uncorrected error; that fatal line is not in the log because the reset happens first.
+
+The kernel log file did not retain this burst, because the reset interrupted the shutdown. The lines come from `journalctl -b -2 -k` for boot `898a9aa4`.
 
 ## GPU AER at idle on the 16:20 boot
 
@@ -46,6 +48,27 @@ NVIDIA GeForce RTX 3050 Laptop GPU, 535.309.01, P8, 4.37 W, 44 C
 ```
 
 The GPU was idle and cool. The link was still dropping transactions.
+
+## AER inventory across the retained logs
+
+| Signal | Lines | Layer |
+|---|---:|---|
+| `BadTLP` | 20,626 | data link |
+| `RxErr` | 1,677 | physical |
+| `Timeout` | 35 | data link |
+| `Rollover` | 2 | data link |
+| `severity=Uncorrectable` | 0 | none retained |
+| `severity=Fatal` | 0 | none retained |
+
+| Source address | Lines |
+|---|---:|
+| `0000:01:00.0` (RTX 3050) | 22,300 |
+| `0000:00:01.1` (GPU root port itself) | 33 |
+| NVMe, Wi-Fi, Ethernet, other | 0 |
+
+64 of the 104 retained boot segments logged at least one AER message. One boot logged 18,254 lines, another 2,694, and the current boot logged a handful. That variance is consistent with a marginal link that sometimes trains clean.
+
+Counts are log lines, not unique events. One error can produce several lines, and a reset can discard the tail of a segment. Treat the totals as a lower bound.
 
 ## Link state
 
