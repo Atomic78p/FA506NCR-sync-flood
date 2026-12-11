@@ -15,19 +15,21 @@ Start here. Four steps explain the whole case:
 
 The bottom strip connects the mechanism to what a user sees: two to five boot attempts, Windows Automatic Repair, and logs that often end before the reset.
 
-## 2. The fault chain
+## 2. Where the problem is
 
-![GPU link errors split into correctable and uncorrectable paths](diagrams/07-fault-chain.png)
+![Only the GPU link reports errors; SSD, Wi-Fi, and Ethernet are clean](diagrams/07-fault-chain.png)
 
-The detailed view. The RTX 3050 at `01:00.0` sends data over the x8 link to root port `00:01.1`. Correctable errors are retried and logged; the machine continues. An uncorrectable error reaches the data fabric, which issues a sync flood. The evidence strip along the bottom carries the counts from the retained logs.
+The fault sits on one link. The GPU and the AMD chip are both healthy enough to report the problem, and every other device reports zero errors. The GPU link produced 22,333 AER reports in the retained logs. The SSD, Wi-Fi, and Ethernet produced none.
 
-## 3. Halt versus warm reboot
+That is why a driver update, a Windows reinstall, or a filesystem repair does not help. The failing path is the physical link between the GPU and the AMD chip.
 
-![Two timelines: clean halt, flooded warm reboot](diagrams/08-halt-vs-reboot.png)
+## 3. Shut down versus restart
 
-The controlled comparison. Both transitions ran on the same driver and the same cmdline. The halt quiesced the link and powered it down, and the next boot reported the clean ACPI marker `0x00300800`. The warm reboot reset the fabric while the GPU was still powered on the link, the link logged 9 `BadTLP` and 1 `RxErr`, and the next boot reported `0x08000800`.
+![A clean shut down compared with a crashing restart](diagrams/08-halt-vs-reboot.png)
 
-The difference is the transition, not the operating system. It is also why the ASPM change fixed the halt path but not boot or warm reboot.
+Both transitions ran on the same driver and the same cmdline. A shut down quiets the link before power is removed, and the next start reports the clean ACPI marker `0x00300800`. A restart resets the AMD chip while the GPU still holds the link open. The link glitches during that reset, and the next start reports `0x08000800`.
+
+The difference is the transition, not the operating system. It is also why the ASPM change fixed the shut down path but not boot or restart.
 
 ## Rendering
 

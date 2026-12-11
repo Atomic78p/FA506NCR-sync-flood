@@ -60,7 +60,7 @@ Do not switch to 580, 595, the `-open` variant, a PPA, or a runfile to chase thi
 | `docs/TIMELINE.md` | Chronological record of the repair. |
 | `docs/EVIDENCE.md` | Reset counts, AER excerpts, ASPM tables, NTFS and UEFI state. |
 | `docs/WHY.md` | The failure mechanism: what `0x08000800`, `BadTLP`, and `RxErr` mean, and what happens at each boot stage. |
-| `docs/DIAGRAMS.md` | Three explanatory images: the simple story, the fault chain, and halt versus warm reboot. |
+| `docs/DIAGRAMS.md` | Three explanatory images: the simple story, where the fault is, and shut down versus restart. |
 | `docs/diagrams/*.png` | The explanatory diagrams, rendered from the documented evidence. |
 | `docs/PROOF.md` | The six proof images, the exact command behind each one, and what it does and does not show. |
 | `docs/proof/*.png` | Terminal cards rendered from the real command output, with identifiers redacted. |
