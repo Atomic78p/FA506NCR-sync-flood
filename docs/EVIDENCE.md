@@ -2,6 +2,10 @@
 
 This file holds the raw observations behind the report. Values are copied from the kernel log, `lspci`, `nvidia-smi`, `ntfsinfo`, and `efibootmgr`. Disk UUIDs and serial numbers are omitted.
 
+![The evidence at a glance](diagrams/09-evidence-summary.png)
+
+Six numbers summarize the case. The sections below give each one a source and a log excerpt.
+
 ## Reset reasons
 
 From `/var/log/kern.log*`:

@@ -2,6 +2,10 @@
 
 All times are Asia/Bangkok (UTC+07). The RTC on this laptop was wrong for part of the investigation, so some journal timestamps jump after NTP correction. The boot IDs and the reset markers are the reliable anchors.
 
+![Six checkpoints from 2026-12-11](diagrams/12-timeline.png)
+
+The table below has the exact times, boot IDs, and commands.
+
 ## Before 2026-12-11
 
 | Time | Event | Result |

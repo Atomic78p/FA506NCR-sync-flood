@@ -6,6 +6,10 @@ The current working state in this case: kernel `7.0.0-43-generic`, NVIDIA `535.3
 
 The old cmdline contained `pcie_aspm=off`. On this firmware that parameter only told Linux not to touch firmware ASPM. It did not disable ASPM. The fix removes it, sets the kernel policy to `performance`, enables native PCIe control and ECRC, and applies the RTL8852BE power workarounds.
 
+![Test shut down before restart](diagrams/13-shutdown-test.png)
+
+Run the halt gate first. A clean marker allows the poweroff test. A flood at either gate stops the sequence and points to hardware.
+
 ## 1. Apply the fix
 
 From the repository root:

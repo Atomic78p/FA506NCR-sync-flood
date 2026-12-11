@@ -12,7 +12,7 @@ This repository is the public case record: the scripts that ran, the evidence su
 
 [![Four steps from a weak PCIe link to a platform reset](docs/diagrams/00-simple-story.png)](docs/DIAGRAMS.md)
 
-The link is weak, the hardware retries what it can, one error escapes correction, and the AMD data fabric resets the laptop. **A driver update, Windows reinstall, or filesystem repair cannot fix this.** The full explanation is in [docs/WHY.md](docs/WHY.md), and all three diagrams are in [docs/DIAGRAMS.md](docs/DIAGRAMS.md).
+The link is weak, the hardware retries what it can, one error escapes correction, and the AMD data fabric resets the laptop. **A driver update, Windows reinstall, or filesystem repair cannot fix this.** The full explanation is in [docs/WHY.md](docs/WHY.md), and all eight diagrams are in [docs/DIAGRAMS.md](docs/DIAGRAMS.md).
 
 ## Status
 
@@ -60,7 +60,7 @@ Do not switch to 580, 595, the `-open` variant, a PPA, or a runfile to chase thi
 | `docs/TIMELINE.md` | Chronological record of the repair. |
 | `docs/EVIDENCE.md` | Reset counts, AER excerpts, ASPM tables, NTFS and UEFI state. |
 | `docs/WHY.md` | The failure mechanism: what `0x08000800`, `BadTLP`, and `RxErr` mean, and what happens at each boot stage. |
-| `docs/DIAGRAMS.md` | Three explanatory images: the simple story, where the fault is, and shut down versus restart. |
+| `docs/DIAGRAMS.md` | Eight explanatory images covering the story, the fault location, the evidence, the checks, the remaining tests, the timeline, and the shutdown test. |
 | `docs/diagrams/*.png` | The explanatory diagrams, rendered from the documented evidence. |
 | `docs/PROOF.md` | The six proof images, the exact command behind each one, and what it does and does not show. |
 | `docs/proof/*.png` | Terminal cards rendered from the real command output, with identifiers redacted. |

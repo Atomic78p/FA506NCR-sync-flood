@@ -12,6 +12,10 @@ sudo ./scripts/collect-diagnostics.sh
 
 It writes a timestamped report under `$HOME/FA506NCR-diagnostics`. Review the report before sharing it. It can contain disk UUIDs and EFI partition GUIDs.
 
+![Five steps to check the case](diagrams/10-check-flow.png)
+
+The steps below explain each stage. The image is the short version: collect, read the marker, find the errors, compare the devices, and judge the transition.
+
 ## 1. Before you collect anything
 
 - Back up your files. A machine that resets during boot can corrupt an open filesystem.

@@ -4,6 +4,10 @@ This is the exact sequence used on the ASUS TUF FA506NCR, in the order it was ru
 
 Read [WHY.md](WHY.md) first if you want the mechanism behind the steps: what `0x08000800`, `BadTLP`, and `RxErr` mean, and why disabling ASPM fixes the halt path but not boot or reboot.
 
+![The remaining tests, in order](diagrams/11-fix-path.png)
+
+Phases 0 to 6 cover the backup, baseline, driver, ASPM, and halt checks. The image summarizes the remaining tests and the service decision that follows them.
+
 Read the whole procedure before you start. The early phases are reversible. The later phases can leave the machine without a display or without a boot entry if you skip a step.
 
 ## Scope
