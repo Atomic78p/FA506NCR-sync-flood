@@ -12,7 +12,7 @@ From `/var/log/kern.log*`:
 | `0x00080800` | 6 | Software wrote `0x6` to reset control `0xCF9` (clean) |
 | `0x00300800` | 6 lines, 3 events | `0xE` to `0xCF9` plus ACPI power state transition (clean) |
 
-Total reset markers: 107. Total kernel boot segments in the same logs: 98. The two counts come from different log features and do not map one-to-one after rotation. A segment can start mid-boot, a boot can leave no marker, and rotation can split a boot across files. Treat 95 as the number of retained flood markers, not as an exact count of every reset the machine has ever had.
+Total reset markers: 107. Total kernel boot segments in the same logs: 104, split into 98 on kernel 7.0.0-43-generic and 6 on kernel 7.0.0-44-generic. The two counts come from different log features and do not map one-to-one after rotation. A segment can start mid-boot, a boot can leave no marker, and rotation can split a boot across files. Treat 95 as the number of retained flood markers, not as an exact count of every reset the machine has ever had.
 
 The flood rate is not a rare event. It occurred on roughly nine out of ten power transitions before the ASPM change.
 
